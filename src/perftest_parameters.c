@@ -1231,6 +1231,7 @@ static void init_perftest_params(struct perftest_parameters *user_param)
 	user_param->data_validation = VALIDATION_NONE;
 	user_param->data_validation_debug = OFF;
 	memset(&user_param->dv_geom, 0, sizeof(user_param->dv_geom));
+	user_param->dv_ring_chunks_required = 0;
 	user_param->numa_node		= -1;
 	user_param->disable_numa	= 0;
 	CPU_ZERO(&user_param->cpu_affinity);
@@ -1705,6 +1706,8 @@ static void force_dependecies(struct perftest_parameters *user_param)
 				user_param->dv_geom.ops_per_chunk);
 			exit(1);
 		}
+		user_param->dv_ring_chunks_required =
+			user_param->dv_geom.chunks_per_qp;
 	}
 
 	/* XRC Part */
