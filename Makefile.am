@@ -39,9 +39,6 @@ noinst_HEADERS = src/get_clock.h src/perftest_communication.h src/perftest_negot
 
 AM_CFLAGS =
 
-# SIMD flags for host validation only (detected by configure)
-src/host_validation.$(OBJEXT): CFLAGS += @SIMD_CFLAGS@
-
 if CUDA
 libperftest_a_SOURCES += src/cuda_memory.c src/cuda_loader.h src/cuda_loader.c
 endif
